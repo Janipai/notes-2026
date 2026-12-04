@@ -4,19 +4,19 @@
 window.DEFAULT_CONFIG = {
   version: 1,
   adminPin: "0612",
-  agentName: "[NAVN]",
+  agentName: "David",
   date: "06.12.2026",
   city: "COPENHAGEN, DENMARK",
 
   welcome: {
     text:
-      "Tillykke med de 30 år, min skat.\n\n" +
-      "30 år med oplevelser, eventyr, minder og historier. I dag begynder et nyt kapitel, og jeg har planlagt en særlig mission til dig.\n\n" +
-      "Du skal udforske byen, genbesøge din fortid, løse hemmelige gåder og opdage, hvad dagen har i vente.\n\n" +
+      "Tillykke med de 30 år.\n\n" +
+      "30 år med oplevelser, minder, røvere og ikke mindst eventyr. I dag begynder dit første år som lyvertyve, og jeg har gjort mit bedste for at planlagt en særlig ADHD stimulerende mission til dig.\n\n" +
+      "Du skal udforske byen, genbesøge fortiden, løse hemmelige gåder og opdage, hvad dagen har i vente.\n\n" +
       "Du får brug for din nysgerrighed, din eventyrlyst og lidt hjælp fra dine nærmeste.\n\n" +
       "Dagens program er klassificeret. Én mission ad gangen.\n\n" +
       "Jeg glæder mig til at opleve dagen sammen med dig.\n\n" +
-      "Jeg elsker dig.",
+      "Jeg elsker dig meget meget højt (måske højere end dine forældre).",
     button: "AKTIVÉR OPERATION 30"
   },
 
@@ -25,9 +25,12 @@ window.DEFAULT_CONFIG = {
     ["Alder", "30 år"],
     ["Specialkompetencer", "Eventyrlyst, kulturel nysgerrighed og international erfaring"],
     ["Operationsområde", "København"],
-    ["Supportteam", "To agenter med 30 års erfaring og én særlig nær kontaktperson"],
+    ["Supportteam", "Én agent med 30 års erfaring og to særlige nære kontaktpersoner"],
     ["Mission", "Klassificeret"]
   ],
+
+  // Forældrekode: springer fotoopgaver over, så supportteamet kan følge med uden at tage billeder.
+  parentCodes: ["Christine og Ole", "Ole og Christine", "Christine & Ole", "Ole & Christine", "Christine Ole"],
 
   wrongMessages: [
     "Efterretningerne stemmer ikke helt overens. Undersøg materialet igen, agent.",
@@ -78,9 +81,9 @@ window.DEFAULT_CONFIG = {
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
           text:
-            "Efterretningstjenesten har indsamlet dokumentation fra dine første 30 år.\n\n" +
-            "Materialet er desværre blevet blandet sammen.\n\n" +
-            "Placér fotografierne i kronologisk rækkefølge fra yngst til ældst. Vend derefter billederne, og aflæs den skjulte besked.\n\n" +
+            "Museet gemte ganske rigtigt på endnu en Davids Samling. Din egen.\n\n" +
+            "Efterretningstjenesten har indsamlet dokumentation fra dine første 30 år, men materialet er desværre blevet blandet sammen.\n\n" +
+            "Find et roligt hjørne her på museet. Placér fotografierne i kronologisk rækkefølge fra yngst til ældst. Vend derefter billederne, og aflæs den skjulte besked.\n\n" +
             "Indtast beskeden i terminalen.",
           code: "",
           placeholder: "Indtast den skjulte besked",
@@ -92,7 +95,8 @@ window.DEFAULT_CONFIG = {
           ],
           successText:
             "Dit personlige arkiv er rekonstrueret.\n\n" +
-            "30 års historie er nu officielt dokumenteret. Næste mission kræver, at du forlader arkivet og bevæger dig ud i felten.",
+            "To Davids Samlinger på én formiddag. Kun den ene har islamisk kunst, men den anden har langt flere pinlige frisurer.\n\n" +
+            "30 års historie er nu officielt dokumenteret. Næste mission kræver, at du forlader museet og bevæger dig ud i felten.",
           destination: { name: "Kongens Have", address: "Kongens Have, København K", url: "" },
           button: "FORTSÆT"
         }
@@ -114,12 +118,12 @@ window.DEFAULT_CONFIG = {
               text: "I 1835, året hvor H.C. Andersen fyldte 30 år, udgav han sit første hæfte med eventyr.\n\nFind manden, der gjorde danske eventyr verdensberømte. Tag et billede af hans statue i Kongens Have."
             },
             {
-              title: "Fortidens og fremtidens agent",
-              text: "Genskab et af dine barndomsbilleder sammen med dine forældre. Forsøg at efterligne posituren og ansigtsudtrykket.\n\nTag et nyt billede som dokumentation."
+              title: "Kongens vagt",
+              text: "Rosenborg Slot bevogtes af Den Kongelige Livgarde. En agent skal kunne holde masken under pres.\n\nStil dig ved et af skilderhusene, og indtag den perfekte vagtpositur: rank ryg, blikket frem og absolut intet smil. Lad dit supportteam tage billedet."
             },
             {
-              title: "30 år i ét billede",
-              text: "Find en kreativ måde at repræsentere tallet 30 på sammen med dit supportteam. I kan bruge hænder, grene, perspektiv eller andre ting omkring jer.\n\nTag et billede af resultatet."
+              title: "30 skridt ind i næste kapitel",
+              text: "Stil dig ved H.C. Andersens statue sammen med dit supportteam. Vælg en retning, og gå præcis 30 skridt. Ét for hvert år.\n\nDer, hvor du ender, begynder dit næste kapitel. Tag et billede af det, I ser foran jer."
             }
           ],
           button: "TRANSMITTÉR EFTERRETNINGER"

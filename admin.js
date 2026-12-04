@@ -17,10 +17,10 @@
     message: "Personlig besked ved korrekt svar", letter: "Kodebogstav", showLetters: "Vis kodebogstaver (rejsequiz)",
     doneText: "Tekst når alle spørgsmål er besvaret", letters: "Breve", from: "Afsender", finalText: "Afslutningstekst",
     status: "Statusstempel", card: "Korttype", lines: "Linjer på kortet – én pr. linje", animation: "Animation", enabled: "Aktiv",
-    wrongMessages: "Beskeder ved forkert svar – én pr. linje", welcome: "Velkomstskærm", finale: "Afslutningsskærm", dossier: "Agentdossier"
+    wrongMessages: "Beskeder ved forkert svar – én pr. linje", parentCodes: "Forældrekoder (springer fotoopgaver over) – én pr. linje", welcome: "Velkomstskærm", finale: "Afslutningsskærm", dossier: "Agentdossier"
   };
   const LONG = new Set(["text", "intro", "successText", "doneText", "finalText", "question", "message"]);
-  const LISTS = new Set(["answers", "hints", "lines", "wrongMessages"]);
+  const LISTS = new Set(["answers", "hints", "lines", "wrongMessages", "parentCodes"]);
   const SKIP = new Set(["id", "type", "version", "steps"]);
   const ITEM = {
     tasks: () => ({ title: "", text: "" }),
@@ -150,7 +150,7 @@
       <p class="help">Rækkefølgen her er rækkefølgen i appen. Deaktiverede missioner og trin springes over automatisk, når ændringen er publiceret.</p></section>`;
   }
   function general() {
-    const keys = ["agentName", "date", "city", "adminPin", "welcome", "dossier", "wrongMessages", "finale"];
+    const keys = ["agentName", "date", "city", "adminPin", "parentCodes", "welcome", "dossier", "wrongMessages", "finale"];
     return `<section class="card" id="gen"><h2>Generelt</h2>${keys.map(k => field(k, draft[k], k)).join("")}</section>`;
   }
   function missionEditor() {
