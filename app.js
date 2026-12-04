@@ -138,7 +138,18 @@
       <button class="btn ghost small" data-act="fwd" ${reviewIdx >= h.length - 1 ? "disabled" : ""}>Næste →</button></div>
       <p class="coords center" style="margin:8px 0 0">ARKIV · TRIN ${reviewIdx + 1} AF ${h.length}</p>
       ${missionHead(c, "ARKIV")}<div id="review">${renderers[c.s.type](c)}</div>
+      <button class="btn ghost" data-act="reopen">Gå tilbage til dette trin</button>
       <button class="btn" data-act="resume">Tilbage til aktiv mission</button>`;
+  }
+  // Gør dette trin og alt efter det aktivt igen. Svar, billeder og åbnede breve bevares.
+  function reopen(idx) {
+    const h = history(), t = h[idx];
+    if (!t) return;
+    h.slice(idx).forEach(x => delete P.steps[k(x.m, x.s)]);
+    const ms = O.enabledMissions(cfg);
+    ms.slice(ms.indexOf(t.m)).forEach(m => delete P.missions[m.id]);
+    P.finished = null;
+    save();
   }
 
   function riddle(c) {
@@ -412,6 +423,14 @@
     else if (act === "back") { reviewIdx = reviewIdx == null ? history().length - 1 : reviewIdx - 1; render(true); }
     else if (act === "fwd") { reviewIdx++; render(true); }
     else if (act === "resume") { reviewIdx = null; render(true); }
+    else if (act === "reopen") {
+      if (!b.dataset.armed) {
+        b.dataset.armed = "1"; b.textContent = "Tryk igen for at bekræfte";
+        setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = "Gå tilbage til dette trin"; } }, 4000);
+        return;
+      }
+      reopen(reviewIdx); reviewIdx = null; render(true); toast("Du er tilbage ved dette trin. Dine svar og billeder er bevaret.");
+    }
     else if (act === "next") completeStep();
     else if (act === "hint") {
       const S = st(k(c.m, c.s));
