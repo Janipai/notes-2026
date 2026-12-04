@@ -2,7 +2,7 @@
 (function () {
   const O = window.OP30;
   const app = document.getElementById("app");
-  let cfg = null, P = null, view = "main", busy = false;
+  let cfg = null, P = null, view = "main", busy = false, reviewIdx = null;
   const urls = [];
 
   // ---------- Hjælpere ----------
@@ -113,11 +113,32 @@
       <button class="btn" data-act="${P.dossierSeen ? "main" : "dossier-done"}">${P.dossierSeen ? "Tilbage" : "Åbn første mission"}</button>`;
   }
 
-  function missionHead(c) {
+  function missionHead(c, stamp) {
     const intro = c.m.intro ? (c.si === 0 ? paras(c.m.intro) : `<details><summary class="eyebrow" style="cursor:pointer">Missionsbrief</summary><div style="margin-top:10px">${paras(c.m.intro)}</div></details>`) : "";
     return `<div class="card pass brass fade"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-      <span class="eyebrow">${esc(c.m.code)}</span><span class="stamp gold">ACTIVE</span></div>
+      <span class="eyebrow">${esc(c.m.code)}</span><span class="stamp gold">${stamp || "ACTIVE"}</span></div>
       <h2 class="mtitle">${esc(c.m.title)}</h2>${intro}</div>`;
+  }
+
+  // ---------- Gå tilbage (kun visning – ændrer ikke progressionen) ----------
+  function history() {
+    const h = [];
+    O.enabledMissions(cfg).forEach(m => {
+      const steps = O.enabledSteps(m);
+      steps.forEach((s, si) => { if (P.steps[k(m, s)]) h.push({ m, s, si, steps }); });
+    });
+    return h;
+  }
+  const backBtn = () => history().length ? `<button class="btn ghost small" data-act="back" style="margin-top:16px">← Forrige trin</button>` : "";
+  function reviewView() {
+    const h = history();
+    reviewIdx = Math.max(0, Math.min(reviewIdx, h.length - 1));
+    const c = h[reviewIdx];
+    return `<div class="row" style="margin-top:16px"><button class="btn ghost small" data-act="back" ${reviewIdx === 0 ? "disabled" : ""}>← Forrige</button>
+      <button class="btn ghost small" data-act="fwd" ${reviewIdx >= h.length - 1 ? "disabled" : ""}>Næste →</button></div>
+      <p class="coords center" style="margin:8px 0 0">ARKIV · TRIN ${reviewIdx + 1} AF ${h.length}</p>
+      ${missionHead(c, "ARKIV")}<div id="review">${renderers[c.s.type](c)}</div>
+      <button class="btn" data-act="resume">Tilbage til aktiv mission</button>`;
   }
 
   function riddle(c) {
@@ -246,10 +267,22 @@
     if (!P.started) body = welcome();
     else if (!P.dossierSeen || view === "dossier") body = dossier();
     else if (view === "log") body = passView(c);
-    else if (c.done) body = finale(c);
-    else body = missionHead(c) + renderers[c.s.type](c);
+    else if (reviewIdx != null && history().length) body = reviewView();
+    else if (c.done) body = backBtn() + finale(c);
+    else body = backBtn() + missionHead(c) + renderers[c.s.type](c);
     app.innerHTML = topbar(c) + `<main class="wrap">${body}</main>`;
     if (scroll) window.scrollTo(0, 0);
+    if (reviewIdx != null && view === "main") {
+      // Arkivvisning: fjern alt, der kan ændre noget
+      const r = document.getElementById("review");
+      if (r) {
+        r.querySelectorAll('[data-act="next"],[data-act="hint"],[data-act="quiz-next"],form,label.filelabel,details,.pmsg').forEach(el => el.remove());
+        r.querySelectorAll(".envelope").forEach(el => el.removeAttribute("data-act"));
+        const h = history()[reviewIdx];
+        if (h && h.s.type === "photos") loadThumbs(h);
+      }
+      return;
+    }
     if (!c.done && c.s.type === "photos" && view === "main") loadThumbs(c);
     if (c.done && P.started && P.dossierSeen && view === "main") loadGallery(c);
   }
@@ -375,7 +408,10 @@
     if (act === "secret") { taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 2500); if (taps >= 7) location.href = "admin.html"; return; }
     if (act === "activate") { P.started = true; save(); render(true); }
     else if (act === "dossier-done") { P.dossierSeen = true; save(); busy = true; await overlay("MISSION UNLOCKED", c.m ? c.m.code : ""); busy = false; render(true); }
-    else if (act === "main" || act === "log" || act === "dossier") { view = act; render(true); }
+    else if (act === "main" || act === "log" || act === "dossier") { view = act; reviewIdx = null; render(true); }
+    else if (act === "back") { reviewIdx = reviewIdx == null ? history().length - 1 : reviewIdx - 1; render(true); }
+    else if (act === "fwd") { reviewIdx++; render(true); }
+    else if (act === "resume") { reviewIdx = null; render(true); }
     else if (act === "next") completeStep();
     else if (act === "hint") {
       const S = st(k(c.m, c.s));
