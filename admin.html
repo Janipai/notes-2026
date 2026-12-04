@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07110d">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Operation 30 · Kontrolrum</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .adm h2 { font-family: var(--serif); font-size: 30px; margin: 0 0 10px; }
+    .adm label.l { display: block; font: 13px var(--mono); letter-spacing: .08em; color: var(--brass); margin: 12px 0 2px; text-transform: uppercase; }
+    .adm .field { font-size: 16px; padding: 12px; font-family: var(--sans); letter-spacing: 0; }
+    .adm textarea.field { min-height: 90px; resize: vertical; line-height: 1.45; }
+    .adm fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; padding: 10px 12px 14px; }
+    .adm legend { font: 13px var(--mono); color: var(--gold); letter-spacing: .1em; padding: 0 6px; }
+    .adm .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .adm .tools button, .adm .mini { background: none; border: 1px solid var(--line); color: var(--cream); border-radius: 8px; padding: 8px 12px; font: 13px var(--mono); min-height: 40px; cursor: pointer; }
+    .adm .mini.warn { border-color: var(--red); color: #e08b78; }
+    .adm .ov { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: start; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+    .adm .ov.off { opacity: .45; }
+    .adm .ov .n { font: 600 15px var(--mono); color: var(--gold); }
+    .adm .ov small { display: block; color: var(--muted); font-size: 14px; }
+    .adm .chk { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 16px; }
+    .adm .chk input { width: 22px; height: 22px; accent-color: var(--brass); }
+    .adm .warnbox { border: 1px solid #b07a2a; background: rgba(176,122,42,.12); border-radius: 10px; padding: 12px 14px; margin: 12px 0; font-size: 15px; }
+    .adm .warnbox li { margin: 2px 0; }
+    .adm .okbox { border: 1px solid var(--ok); background: rgba(143,199,154,.1); border-radius: 10px; padding: 12px 14px; margin: 12px 0; }
+    .adm .imgprev { width: 100%; max-height: 220px; object-fit: cover; border-radius: 8px; margin-top: 8px; border: 1px solid var(--line); }
+    .adm .imgph { border: 1px dashed var(--brass); border-radius: 8px; padding: 18px; text-align: center; color: var(--gold); font: 13px var(--mono); margin-top: 8px; }
+    .adm nav { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; }
+    .adm nav a { flex: none; color: var(--cream); text-decoration: none; border: 1px solid var(--line); border-radius: 20px; padding: 8px 14px; font: 13px var(--mono); }
+    .adm .badge { display: inline-block; font: 12px var(--mono); padding: 3px 8px; border-radius: 6px; border: 1px solid; }
+    .adm .help { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div id="admin" class="adm"><p style="padding:40px;text-align:center;font-family:monospace;color:#c9a45c">Indlæser kontrolrum…</p></div>
+  <script src="config.js"></script>
+  <script src="store.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
