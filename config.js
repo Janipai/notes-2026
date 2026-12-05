@@ -377,7 +377,7 @@ window.DEFAULT_CONFIG = {
       "I dag har vi genbesøgt nogle af dine minder, udforsket nye steder og skabt historier, vi kan tage med os videre.\n\n" +
       "Jeg glæder mig til alle de destinationer, oplevelser og små hverdagsøjeblikke, vi stadig har foran os.\n\n" +
       "Uanset hvor i verden vi ender, er jeg glad for, at jeg får lov til at dele rejsen med dig.\n\n" +
-      "Tillykke med fødselsdagen, min skat.\n\n" +
+      "Tillykke med fødselsdagen.\n\n" +
       "Jeg elsker dig."
   }
 };
