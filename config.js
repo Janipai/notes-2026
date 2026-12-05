@@ -40,7 +40,7 @@ window.DEFAULT_CONFIG = {
   },
 
   // Nedtælling til middagen. Vises i alle missioner før "until"-missionen (og under dens første gåde).
-  countdown: { enabled: true, label: "Middag", time: "16:15", start: "10:00", until: "m07" },
+  countdown: { enabled: true, label: "Mission 07", time: "16:15", start: "10:00", until: "m07" },
 
   // Forældrekode: springer fotoopgaver over, så teamet kan følge med uden at tage billeder.
   parentCodes: ["Christine og Ole", "Ole og Christine", "Christine & Ole", "Ole & Christine", "Christine Ole"],
@@ -80,17 +80,14 @@ window.DEFAULT_CONFIG = {
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
           text:
-            "Din første destination gemmer på skatte fra fjerne kulturer, århundreders historie og kunst fra store dele af verden.\n\n" +
-            "Navnet tilhører en mand, som deler navn med en berømt bibelsk konge.\n\n" +
-            "Hans samling findes på en københavnsk adresse, hvor det første husnummer tilfældigvis matcher din nye alder.\n\n" +
+            "Din første destination gemmer på skatte fra fjerne kulturer, århundreders historie og kunst fra store dele af verden, som du har og ikke har været i.\n\n" +
+            "Denne samling findes på en københavnsk adresse, hvor det første husnummer tilfældigvis matcher din nye alder.\n\n" +
             "Identificér destinationen.",
           code: "",
           placeholder: "Indtast destination",
           answers: ["Davids Samling", "David Samling", "Davidssamlingen", "Davidsamlingen", "David"],
           hints: [
-            "Samlingen indeholder blandt andet islamisk kunst.",
-            "Du skal til Kronprinsessegade.",
-            "Navnet begynder med David."
+            "Din navne tvillings samling."
           ],
           successText: "Destination identificeret.\n\nDin første internationale ekspedition kan begynde.",
           destination: { name: "Davids Samling", address: "Kronprinsessegade 30-32, København K", url: "" },
@@ -253,45 +250,24 @@ window.DEFAULT_CONFIG = {
     },
 
     {
-      id: "m06", code: "MISSION 06", title: "CULTURAL INTELLIGENCE", enabled: true,
-      schedule: { from: "", to: "", note: "Julemarkedet ligger ca. 10–15 minutters gang fra Rundetårn." },
-      intro:
-        "En international agent skal forstå, at traditioner varierer fra land til land.\n\n" +
-        "Udforsk julemarkedet, og demonstrér dit kendskab til verdens kulturer.",
+      id: "m06", code: "MISSION 06", title: "OFF DUTY", enabled: true,
+      schedule: { from: "", to: "", note: "" },
+      intro: "",
       steps: [
         {
-          id: "s1", type: "quiz", enabled: true, heading: "KULTURQUIZ", text: "", showLetters: false,
-          questions: [
-            { image: "", question: "I hvilket land er det blevet en populær juletradition at spise KFC?", answers: ["Japan"], hints: ["Landet ligger i Asien."], message: "Korrekt. Kentucky for Christmas.", letter: "" },
-            { image: "", question: "Fra hvilket land stammer den traditionelle julekage panettone?", answers: ["Italien", "Italy"], hints: ["Tænk på Milano."], message: "Korrekt. Buon Natale.", letter: "" },
-            { image: "", question: "I hvilket land fejres nytåret blandt andet med vandfestivalen Songkran?", answers: ["Thailand"], hints: ["Hovedstaden er Bangkok."], message: "Korrekt. Sawasdee pee mai.", letter: "" },
-            { image: "", question: "Hvilket krydderi forbindes i Danmark traditionelt med en ugift persons 30-års fødselsdag?", answers: ["Peber", "Sort peber", "Peberkorn"], hints: ["Ved 25 år er det kanel."], message: "Korrekt.", letter: "" }
-          ],
-          doneText: "",
-          button: "FORTSÆT"
-        },
-        {
-          id: "s2", type: "reveal", enabled: true, card: "bottle", heading: "SPECIAL EDITION",
+          id: "s4", type: "info", enabled: true, heading: "FRIRUM",
           text:
-            "I anledning af din 30-års fødselsdag har hovedkvarteret fremstillet en særlig dansk specialitet.\n\n" +
-            "Du har hermed fået adgang til en hjemmelavet pebersnaps. Smagning er frivillig.",
-          lines: ["PEBER & 30", "DANISH TRADITION", "SPECIAL EDITION 2026"],
-          destination: null,
-          button: "FORTSÆT"
-        },
-        {
-          id: "s3", type: "photos", enabled: true, heading: "BONUSMISSION",
-          tasks: [
-            { title: "Dansk jul", text: "Find en ting på julemarkedet, som du synes repræsenterer dansk jul. Tag et billede af den." }
-          ],
-          button: "TRANSMITTÉR BILLEDET"
+            "Operationen er sat på pause.\n\n" +
+            "Nyd julemarkedet, gløggen og selskabet. Der er ingen opgaver at løse her. Det eneste, du skal holde øje med, er nedtællingen øverst.\n\n" +
+            "Mission 07 begynder kl. 16:15. Tryk på knappen, når tiden er inde.",
+          button: "ÅBN MISSION 07"
         }
       ]
     },
 
     {
       id: "m07", code: "MISSION 07", title: "THE ASIAN CONNECTION", enabled: true,
-      schedule: { from: "16:00", to: "17:30", note: "Bordet er bestilt kl. 16:15. Restauranten ligger ca. 10 minutters gang fra julemarkedet." }, intro: "",
+      schedule: { from: "16:15", to: "17:30", note: "Bordet er bestilt kl. 16:15." }, intro: "",
       steps: [
         {
           id: "s1", type: "riddle", enabled: true, heading: "",

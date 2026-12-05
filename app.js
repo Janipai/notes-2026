@@ -88,15 +88,15 @@
     const tf = Math.min(1, Math.max(0, (now - start) / (end - start || 1)));
     const pf = info.total ? info.done / info.total : 0;
     let leftTxt, status, cls = "";
-    if (left <= 0) { leftTxt = "NU"; status = "Det er tid til middag. Gå videre, når I er klar."; cls = "late"; }
+    if (left <= 0) { leftTxt = "NU"; status = "Det er tid til næste mission. Gå videre, når I er klar."; cls = "late"; }
     else {
       leftTxt = left >= 60 ? `${Math.floor(left / 60)} t ${left % 60} min` : `${left} min`;
       if (pf >= tf - 0.08) status = "I er godt med. Tag den med ro.";
       else if (pf >= tf - 0.2) { status = "Lidt efter planen. Sæt gerne tempoet lidt op."; cls = "warn"; }
       else { status = "Efter planen. Overvej at gå hurtigere videre fra næste opgave."; cls = "late"; }
     }
-    return `<div class="cd" id="cd" role="timer" aria-label="${esc(info.cd.label || "Middag")} kl. ${esc(info.cd.time)}, om ${leftTxt}">
-      <div class="cd-top"><span class="eyebrow">${esc(info.cd.label || "Middag")} kl. ${esc(info.cd.time)}</span><span class="cd-left">${left > 0 ? "om " : ""}${leftTxt}</span></div>
+    return `<div class="cd" id="cd" role="timer" aria-label="${esc(info.cd.label || "Næste mission")} kl. ${esc(info.cd.time)}, om ${leftTxt}">
+      <div class="cd-top"><span class="eyebrow">${esc(info.cd.label || "Næste mission")} kl. ${esc(info.cd.time)}</span><span class="cd-left">${left > 0 ? "om " : ""}${leftTxt}</span></div>
       <div class="cd-bars"><span>TID</span><div class="cd-track"><i style="width:${(tf * 100).toFixed(1)}%"></i></div>
       <span>OPGAVER</span><div class="cd-track t"><i style="width:${(pf * 100).toFixed(1)}%"></i></div></div>
       <div class="cd-status ${cls}">${status} <span class="mono">${info.done}/${info.total}</span></div></div>`;
