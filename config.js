@@ -103,11 +103,10 @@ window.DEFAULT_CONFIG = {
           hints: [
             "Start med de tidligste minder.",
             "Vend først billederne, når rækkefølgen er korrekt.",
-            "Du leder efter en kongelig destination."
           ],
           successText:
             "Dit personlige arkiv er rekonstrueret.\n\n" +
-            "To Davids Samlinger på én formiddag. Kun den ene har islamisk kunst, men den anden har langt flere pinlige frisurer.\n\n" +
+            "To Davids Samlinger på én formiddag. Kun den ene har islamisk kunst, men den anden har langt flere søde og bøllede minder.\n\n" +
             "30 års historie er nu officielt dokumenteret. Næste mission kræver, at du forlader museet og bevæger dig ud i felten.",
           destination: { name: "Kongens Have", address: "Kongens Have, København K", url: "" },
           button: "FORTSÆT"
@@ -187,9 +186,9 @@ window.DEFAULT_CONFIG = {
             "Koden er beskyttet af et tal, du fra i dag kender særdeles godt.\n\n" +
             "A = 1, B = 2, C = 3 og så videre til Z = 26. Men denne gang er der lagt 30 til hvert bogstavs talværdi.\n\n" +
             "Afkod beskeden ved at trække 30 fra hvert tal:",
-          code: "41 – 45 – 44 – 37\n38 – 31 – 44 – 49",
+          code: "41 – 31 – 36 – 36 – 35\n45 – 37\n41 – 31 – 37 – 35",
           placeholder: "Indtast den afkodede besked",
-          answers: ["Kong Hans", "Kong Hans Bakery", "Kong Hans Bageri", "Kong Hans Bager", "Konghans", "Kong Hans Bakeri"],
+          answers: ["Kaffe og kage", "Kaffe og kage pause", "Kaffe og kagepause", "Kaffe & kage", "Kaffe kage", "Kage og kaffe", "Kaffepause", "Kagepause"],
           hints: [
             "Din alder er nøglen.",
             "Træk 30 fra hvert tal.",
@@ -197,8 +196,8 @@ window.DEFAULT_CONFIG = {
           ],
           successText:
             "Du har demonstreret fremragende analytiske evner.\n\n" +
-            "Efterretningstjenesten har godkendt en velfortjent forsyningspause.",
-          destination: { name: "Kong Hans Bakery", address: "Øster Farimagsgade 18, 2100 København Ø", url: "" },
+            "Efterretningstjenesten har godkendt en velfortjent kaffe og kage pause.\n\nFind et hyggeligt sted i nærheden, og bestil noget lækkert.",
+          destination: null,
           button: "FORTSÆT"
         }
       ]
@@ -206,7 +205,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m05", code: "MISSION 05", title: "INTERNATIONAL REFUEL", enabled: true,
-      schedule: { from: "13:45", to: "14:45", note: "Inkl. gåturen til næste stop (ca. 20 min)." },
+      schedule: { from: "13:45", to: "14:45", note: "Find en hyggelig café i nærheden af Rundetårn." },
       intro:
         "Selv internationale agenter har brug for kaffe, te og kage.\n\n" +
         "Dagens operation sættes kortvarigt på pause. Bestil noget lækkert, og nyd selskabet.",
@@ -248,7 +247,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m06", code: "MISSION 06", title: "CULTURAL INTELLIGENCE", enabled: true,
-      schedule: { from: "14:45", to: "16:00", note: "Gåturen til julemarkedet tager ca. 30 min. Tag evt. bussen." },
+      schedule: { from: "14:45", to: "16:00", note: "Julemarkedet ligger ca. 10–15 minutters gang fra Rundetårn." },
       intro:
         "En international agent skal forstå, at traditioner varierer fra land til land.\n\n" +
         "Udforsk julemarkedet, og demonstrér dit kendskab til verdens kulturer.",
