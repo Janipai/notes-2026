@@ -1,7 +1,7 @@
 // Offline-nødplan: gemmer appens filer, så den kan åbnes uden internet.
 // Netværk først (så nye ændringer altid hentes), cache som reserve.
-const CACHE = "op30-v1";
-const FILES = ["./", "index.html", "style.css", "config.js", "store.js", "app.js"];
+const CACHE = "op30-v2";
+const FILES = ["./", "index.html", "admin.html", "style.css", "config.js", "store.js", "app.js", "admin.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener("fetch", e => {
   const font = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!same && !font) return;
   e.respondWith(
-    fetch(req).then(res => {
+    fetch(req, same ? { cache: "no-store" } : undefined).then(res => {
       if (res.ok) {
         const copy = res.clone();
         const key = same && url.pathname.endsWith("config.json") ? new Request(url.origin + url.pathname) : req;
