@@ -362,13 +362,15 @@
     published = await fetchPublished();
     const stored = O.lsGet("op30.draft", null), base = O.lsGet("op30.draftBase", null);
     const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
-    if (stored && base && !same(stored, base)) {
-      // Rigtige, upublicerede ændringer: behold dem.
+    if (stored && base && !same(stored, base) && same(base, published.cfg)) {
+      // Upublicerede ændringer lavet oven på den nuværende app: behold dem.
       draft = stored;
-      if (!same(base, published.cfg)) { notice = "Din kladde er baseret på en ældre version af appen. Publicér den, eller tryk ‘Kassér kladde’ under Publicér for at hente den nyeste."; noticeOk = false; }
     } else {
-      // Ingen ændringer (eller en gammel kladde fra før denne funktion): brug nyeste version.
-      if (stored && !base) O.lsSet("op30.draftBackup", stored);
+      // Admin viser altid den rigtige app. En kladde fra en ældre version gemmes kun som backup.
+      if (stored && !same(stored, published.cfg)) {
+        O.lsSet("op30.draftBackup", stored);
+        if (base && !same(stored, base)) { notice = "Appen er blevet opdateret, så din gamle kladde er lagt til side. Admin viser nu den rigtige app."; noticeOk = true; }
+      }
       O.lsDel("op30.draft"); O.lsDel("op30.draftBase");
       draft = O.clone(published.cfg);
     }

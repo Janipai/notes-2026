@@ -226,7 +226,9 @@ window.DEFAULT_CONFIG = {
       schedule: { from: "", to: "", note: "Find en hyggelig café i nærheden af Rundetårn." },
       intro:
         "Selv internationale agenter har brug for kaffe, te og kage.\n\n" +
-        "Dagens operation sættes kortvarigt på pause. Bestil noget lækkert, og nyd selskabet.",
+        "Dagens operation sættes kortvarigt på pause. Bestil noget lækkert, og nyd selskabet.\n\n" +
+        "Spis ikke for meget, da der er mad kl 16:15.\n\n" +
+        "Når du er klar, skal du bede dit team om at løse en hemmelig opgave for dig.",
       steps: [
         {
           id: "s3", type: "riddle", enabled: true, heading: "KRYDSOGTVÆRS",
@@ -273,7 +275,7 @@ window.DEFAULT_CONFIG = {
           id: "s1", type: "riddle", enabled: true, heading: "",
           text:
             "Dagens næste destination fører dig kulinarisk til Sydøstasien.\n\n" +
-            "Landet strækker sig som et langt S langs Det Sydkinesiske Hav. Det er kendt for dampende pho, sprøde banh mi og friske forårsruller, og kaffen drikkes gerne med sødet kondensmælk.\n\n" +
+            "Landet strækker sig som et langt S langs Det Sydkinesiske Hav. Det er kendt for dampende pho, sprøde banh mi og friske forårsruller, og der er ingen mælke produkter i.\n\n" +
             "Restauranten, du leder efter, har ganske enkelt opkaldt sig efter landets folk. På engelsk.\n\n" +
             "Identificér restauranten i København.",
           code: "",
@@ -281,8 +283,7 @@ window.DEFAULT_CONFIG = {
           answers: ["The Vietnamese", "Vietnamese", "The Vietnamese Restaurant", "Vietnam", "Vietnamesisk", "Den vietnamesiske", "Vietnameseren"],
           hints: [
             "Landets hovedstad hedder Hanoi.",
-            "Restauranten ligger i Store Kongensgade.",
-            "Navnet begynder med THE og slutter med -ESE."
+            "Restauranten ligger i Store Kongensgade."
           ],
           successText:
             "Destination godkendt.\n\n" +
@@ -299,30 +300,8 @@ window.DEFAULT_CONFIG = {
     },
 
     {
-      id: "m08", code: "MISSION 08", title: "YOUR INNER CIRCLE", enabled: true,
-      schedule: { from: "17:30", to: "17:45", note: "Tid til at sige farvel til teamet." }, intro: "",
-      steps: [
-        {
-          id: "s1", type: "letters", enabled: true, heading: "TRE FORTROLIGE BREVE",
-          letters: [
-            { from: "Fra din mor", text: "[Pladsholder: Et særligt minde, noget jeg beundrer ved dig og et ønske for dine næste ti år.]" },
-            { from: "Fra din far", text: "[Pladsholder: Et særligt minde, noget jeg beundrer ved dig og et ønske for dine næste ti år.]" },
-            { from: "Fra mig", text: "[Pladsholder: Et særligt minde, noget jeg beundrer ved dig og et ønske for dine næste ti år.]" }
-          ],
-          finalText:
-            "De vigtigste destinationer i livet er ikke altid steder.\n\n" +
-            "Nogle gange er det de mennesker, vi har med på rejsen.\n\n" +
-            "Dit team har hermed gennemført sin del af operationen.\n\n" +
-            "Tak for 30 års eventyr.",
-          status: "MISSION STATUS: FAMILY OPERATION COMPLETE.",
-          button: "FORTSÆT TIL NÆSTE KAPITEL"
-        }
-      ]
-    },
-
-    {
-      id: "m09", code: "MISSION 09", title: "A NIGHT IN THE LIGHTS", enabled: true,
-      schedule: { from: "17:45", to: "19:30", note: "Næste destination starter præcis kl. 18:30. Vær fremme senest kl. 18:15." },
+      id: "m09", code: "MISSION 08", title: "A NIGHT IN THE LIGHTS", enabled: true,
+      schedule: { from: "17:30", to: "19:30", note: "Næste destination starter præcis kl. 18:30. Vær fremme senest kl. 18:15." },
       intro:
         "Dit officielle team er nu hjemsendt. Resten af aftenens operation kræver kun to agenter.\n\n" +
         "Din næste destination bliver oplyst af hundredvis af små lys. Her venter melodier fra to verdenskendte bands.",
@@ -347,7 +326,7 @@ window.DEFAULT_CONFIG = {
     },
 
     {
-      id: "m10", code: "MISSION 10", title: "THE FINAL SCENE", enabled: true,
+      id: "m10", code: "MISSION 09", title: "THE FINAL SCENE", enabled: true,
       schedule: { from: "19:30", to: "20:00", note: "Aftenens sidste destination starter præcis kl. 20:00. Regn med ca. 20 minutters transport." },
       intro: "Enhver god agenthistorie fortjener en sidste scene.",
       steps: [
