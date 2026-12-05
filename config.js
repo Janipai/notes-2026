@@ -56,6 +56,24 @@ window.DEFAULT_CONFIG = {
 
   missions: [
     {
+      id: "m00", code: "BONUS", title: "EN GAMMEL EN", enabled: true,
+      schedule: { from: "", to: "", note: "" }, intro: "",
+      steps: [
+        {
+          id: "s1", type: "reveal", enabled: true, card: "bottle", heading: "FORTROLIG FORSYNING",
+          text:
+            "Hovedkvarteret har registreret, at du fra i dag officielt er blevet en gammel en.\n\n" +
+            "Og en gammel en fortjener selvfølgelig en lille en.\n\n" +
+            "I dagens anledning er der fremstillet en hjemmelavet pebersnaps. Den er gemt et sted, hvor ingen agent ville lede efter noget af værdi: i skraldespanden under computeren.\n\n" +
+            "Find den, og skål med dit supportteam, inden operationen begynder. Smagning er frivillig, men varmt anbefalet af hovedkvarteret.",
+          lines: ["PEBER & 30", "DANISH TRADITION", "SPECIAL EDITION 2026"],
+          destination: null,
+          button: "JEG HAR FUNDET EN LILLE EN"
+        }
+      ]
+    },
+
+    {
       id: "m01", code: "MISSION 01", title: "INTERNATIONAL INTELLIGENCE", enabled: true,
       schedule: { from: "", to: "", note: "Løs gåden under brunchen. Hold øje med nedtællingen øverst." }, intro: "",
       steps: [
