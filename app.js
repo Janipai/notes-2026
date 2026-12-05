@@ -88,7 +88,7 @@
     const tf = Math.min(1, Math.max(0, (now - start) / (end - start || 1)));
     const pf = info.total ? info.done / info.total : 0;
     let leftTxt, status, cls = "";
-    if (left <= 0) { leftTxt = "NU"; status = "Det er tid til næste mission. Gå videre, når I er klar."; cls = "late"; }
+    if (left <= 0) { leftTxt = "NU"; status = ""; cls = "late"; }
     else {
       leftTxt = left >= 60 ? `${Math.floor(left / 60)} t ${left % 60} min` : `${left} min`;
       if (pf >= tf - 0.08) status = "I er godt med. Tag den med ro.";
