@@ -17,10 +17,20 @@
 
   // ---------- Konfiguration ----------
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  // Nye felter (fx sangen) hentes fra standardindholdet, hvis en ældre konfiguration mangler dem.
+  function withDefaults(cfg) {
+    const d = window.DEFAULT_CONFIG;
+    Object.keys(d).forEach(k => { if (!(k in cfg)) cfg[k] = clone(d[k]); });
+    return cfg;
+  }
   async function loadConfig() {
+    return withDefaults(await loadRaw());
+  }
+  async function loadRaw() {
     if (TEST) {
+      // Kun en rigtig kladde (med ændringer) bruges i test – ellers nyeste version.
       const draft = lsGet("op30.draft", null);
-      if (draft) return draft;
+      if (draft && lsGet("op30.draftBase", null)) return draft;
     }
     try {
       const r = await fetch("config.json?t=" + Date.now(), { cache: "no-store" });

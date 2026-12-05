@@ -50,7 +50,13 @@
   let saveT;
   function saveDraft(now) {
     clearTimeout(saveT);
-    const go = () => { if (!O.lsSet("op30.draft", draft)) say("Kladden kunne ikke gemmes på enheden (for stor eller lagring blokeret). Publicér eller eksportér nu.", false); updateBadge(); };
+    const go = () => {
+      // Kun en kladde, hvis der faktisk er ændringer – ellers bruges altid nyeste publicerede version.
+      if (!dirty()) { O.lsDel("op30.draft"); O.lsDel("op30.draftBase"); updateBadge(); return; }
+      if (!O.lsGet("op30.draftBase", null)) O.lsSet("op30.draftBase", published.cfg);
+      if (!O.lsSet("op30.draft", draft)) say("Kladden kunne ikke gemmes på enheden (for stor eller lagring blokeret). Publicér eller eksportér nu.", false);
+      updateBadge();
+    };
     now ? go() : (saveT = setTimeout(go, 300));
   }
   const dirty = () => JSON.stringify(draft) !== JSON.stringify(published.cfg);
@@ -242,6 +248,7 @@
       const r = await fetch(api, { method: "PUT", headers, body: JSON.stringify(body) });
       if (!r.ok) throw new Error(why(r));
       published = { cfg: O.clone(draft), src: "config.json" };
+      O.lsDel("op30.draft"); O.lsDel("op30.draftBase");
       say("Publiceret. Ændringerne er synlige i appen om ca. 1–2 minutter (genindlæs siden).");
       render();
     } catch (e) { say("Publicering mislykkedes: " + (e.message || "netværksfejl") + " Alternativ: download config.json og upload den manuelt på GitHub.", false); }
@@ -255,12 +262,14 @@
     return null;
   }
   function testProgress(upTo) {
-    const P = O.emptyProgress(); P.started = true; P.dossierSeen = true;
+    const P = O.emptyProgress();
+    if (upTo === 0) return P; // fra begyndelsen: velkomstskærm og sang
+    P.started = true; P.dossierSeen = true;
     draft.missions.slice(0, upTo).forEach(m => P.missions[m.id] = Date.now());
     return P;
   }
   function goTest(P) {
-    O.lsSet("op30.draft", draft);
+    saveDraft(true);
     O.lsSet("op30test.progress", P);
     try { sessionStorage.setItem("op30.test", "1"); } catch (e) {}
     location.href = "index.html";
@@ -327,7 +336,7 @@
     else if (a === "publish") return publish();
     else if (a === "dlconfig") return download(JSON.stringify(draft, null, 2), "config.json");
     else if (a === "export") return download(JSON.stringify(draft, null, 2), "operation30-konfiguration.json");
-    else if (a === "revert") { if (!armed(b)) return; published = await fetchPublished(); draft = O.clone(published.cfg); O.lsDel("op30.draft"); render(); return say("Kladden er kasseret."); }
+    else if (a === "revert") { if (!armed(b)) return; published = await fetchPublished(); draft = O.clone(published.cfg); O.lsDel("op30.draft"); O.lsDel("op30.draftBase"); render(); return say("Kladden er kasseret."); }
     else return;
     saveDraft(true); render();
   });
@@ -351,7 +360,18 @@
 
   (async function start() {
     published = await fetchPublished();
-    draft = O.lsGet("op30.draft", null) || O.clone(published.cfg);
+    const stored = O.lsGet("op30.draft", null), base = O.lsGet("op30.draftBase", null);
+    const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+    if (stored && base && !same(stored, base)) {
+      // Rigtige, upublicerede ændringer: behold dem.
+      draft = stored;
+      if (!same(base, published.cfg)) { notice = "Din kladde er baseret på en ældre version af appen. Publicér den, eller tryk ‘Kassér kladde’ under Publicér for at hente den nyeste."; noticeOk = false; }
+    } else {
+      // Ingen ændringer (eller en gammel kladde fra før denne funktion): brug nyeste version.
+      if (stored && !base) O.lsSet("op30.draftBackup", stored);
+      O.lsDel("op30.draft"); O.lsDel("op30.draftBase");
+      draft = O.clone(published.cfg);
+    }
     unlocked() ? render() : gate();
   })();
 })();
