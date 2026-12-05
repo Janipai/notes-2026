@@ -26,12 +26,8 @@
   async function loadConfig() {
     return withDefaults(await loadRaw());
   }
+  // Test bruger præcis samme indhold som det rigtige spil (aldrig en kladde).
   async function loadRaw() {
-    if (TEST) {
-      // Kun en rigtig kladde (med ændringer) bruges i test – ellers nyeste version.
-      const draft = lsGet("op30.draft", null);
-      if (draft && lsGet("op30.draftBase", null)) return draft;
-    }
     try {
       const r = await fetch("config.json?t=" + Date.now(), { cache: "no-store" });
       if (r.ok) {

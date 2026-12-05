@@ -25,7 +25,7 @@ window.DEFAULT_CONFIG = {
     ["Alder", "30 år"],
     ["Specialkompetencer", "Eventyrlyst, kulturel nysgerrighed og international erfaring"],
     ["Operationsområde", "København"],
-    ["Supportteam", "Én agent med 30 års erfaring og to særlige nære kontaktpersoner"],
+    ["Teamet", "Én agent med 30 års erfaring og tre særlige nære kontaktpersoner"],
     ["Mission", "Klassificeret"]
   ],
 
@@ -42,7 +42,7 @@ window.DEFAULT_CONFIG = {
   // Nedtælling til middagen. Vises i alle missioner før "until"-missionen (og under dens første gåde).
   countdown: { enabled: true, label: "Middag", time: "16:15", start: "10:00", until: "m07" },
 
-  // Forældrekode: springer fotoopgaver over, så supportteamet kan følge med uden at tage billeder.
+  // Forældrekode: springer fotoopgaver over, så teamet kan følge med uden at tage billeder.
   parentCodes: ["Christine og Ole", "Ole og Christine", "Christine & Ole", "Ole & Christine", "Christine Ole"],
 
   wrongMessages: [
@@ -64,8 +64,8 @@ window.DEFAULT_CONFIG = {
           text:
             "Hovedkvarteret har registreret, at du fra i dag officielt er blevet en gammel en.\n\n" +
             "Og en gammel en fortjener selvfølgelig en lille en.\n\n" +
-            "I dagens anledning er der fremstillet en hjemmelavet pebersnaps. Den er gemt et sted, hvor ingen agent ville lede efter noget af værdi: i skraldespanden under computeren.\n\n" +
-            "Find den, og skål med dit supportteam, inden operationen begynder. Smagning er frivillig, men varmt anbefalet af hovedkvarteret.",
+            "I dagens anledning er der fremstillet hjemmebryg fra januar. Den er gemt et sted, hvor ingen agent ville lede efter noget af værdi: i skraldespanden under computeren sammen med andre markulerede dokumenter til dagen.\n\n" +
+            "Find den, og skål med dit team, inden operationen begynder (hvis de tør). Smagning er frivillig, men varmt anbefalet af hovedkvarteret.",
           lines: ["PEBER & 30", "DANISH TRADITION", "SPECIAL EDITION 2026"],
           destination: null,
           button: "JEG HAR FUNDET EN LILLE EN"
@@ -152,11 +152,11 @@ window.DEFAULT_CONFIG = {
             },
             {
               title: "Ekko",
-              text: "Find statuen Ekko af billedhuggeren Aksel Hansen. Den har stået i Kongens Have siden 1888. Tag et billede af statuen.\n\nFUN FACT: I græsk mytologi var Ekko en nymfe, som gudinden Hera straffede. Hun kunne kun gentage de sidste ord, andre sagde. Hun forelskede sig i den smukke Narcissus, men han var kun forelsket i sit eget spejlbillede. Til sidst svandt hun ind, indtil kun hendes stemme var tilbage.\n\nBONUS: Sig noget pænt om dit supportteam, og lad dem være dit ekko."
+              text: "Find statuen Ekko af billedhuggeren Aksel Hansen. Den har stået i Kongens Have siden 1888. Tag et billede af statuen.\n\nFUN FACT: I græsk mytologi var Ekko en nymfe, som gudinden Hera straffede. Hun kunne kun gentage de sidste ord, andre sagde. Hun forelskede sig i den smukke Narcissus, men han var kun forelsket i sit eget spejlbillede. Til sidst svandt hun ind, indtil kun hendes stemme var tilbage.\n\nBONUS: Sig noget pænt om dit team, og lad dem være dit ekko."
             },
             {
               title: "Løven og hesten",
-              text: "Find statuen, hvor en løve kaster sig over en hest. Den står i den sydlige del af haven mellem to gamle søjler fra kongens ringridning. Genskab scenen med dit supportteam, og tag et billede. I bestemmer selv, hvem der er løven.\n\nFUN FACT: Christian IV bestilte statuen hos Peter Husum i 1617, og den stod færdig i 1625. Den er over 400 år gammel og en næsten nøjagtig kopi af en antik marmorskulptur på Capitol i Rom. Løven har et påfaldende menneskeligt ansigt. Kig efter det."
+              text: "Find statuen, hvor en løve kaster sig over en hest. Den står i den sydlige del af haven mellem to gamle søjler fra kongens ringridning. Genskab scenen med dit team, og tag et billede. I bestemmer selv, hvem der er løven.\n\nFUN FACT: Christian IV bestilte statuen hos Peter Husum i 1617, og den stod færdig i 1625. Den er over 400 år gammel og en næsten nøjagtig kopi af en antik marmorskulptur på Capitol i Rom. Løven har et påfaldende menneskeligt ansigt. Kig efter det."
             }
           ],
           button: "TRANSMITTÉR EFTERRETNINGER"
@@ -195,7 +195,7 @@ window.DEFAULT_CONFIG = {
           tasks: [
             {
               title: "Udsigten",
-              text: "Tag et billede af byen fra toppen sammen med dit supportteam.\n\nHvis udsigtsplatformen ikke er tilgængelig, så tag billedet ved tårnet i stedet."
+              text: "Tag et billede af byen fra toppen sammen med dit team.\n\nHvis udsigtsplatformen ikke er tilgængelig, så tag billedet ved tårnet i stedet."
             }
           ],
           button: "TRANSMITTÉR BILLEDET"
@@ -234,14 +234,14 @@ window.DEFAULT_CONFIG = {
         {
           id: "s3", type: "riddle", enabled: true, heading: "KRYDSOGTVÆRS",
           text:
-            "Mens du genvinder dine kræfter, har dit supportteam en hemmelig opgave til dig.\n\n" +
+            "Mens du genvinder dine kræfter, har dit team en hemmelig opgave til dig.\n\n" +
             "Bed dem om krydsogtværsen. Løs den, og saml de markerede felter til en besked.\n\n" +
             "Indtast beskeden i terminalen.",
           code: "",
           placeholder: "Indtast beskeden",
           answers: ["Besøg Højbro Plads julemarked", "Besøg Højbro Plads julemarkedet", "Besøg Højbro Plads", "Højbro Plads julemarked", "Højbro Plads julemarkedet", "Julemarkedet på Højbro Plads", "Julemarked Højbro Plads", "Højbro Plads", "Højbroplads", "Højbro"],
           hints: [
-            "Spørg dit supportteam, hvis et ord driller.",
+            "Spørg dit team, hvis et ord driller.",
             "Beskeden fortæller dig, hvor du skal hen.",
             "Det er et sted, der kun findes om vinteren."
           ],
@@ -310,7 +310,7 @@ window.DEFAULT_CONFIG = {
           ],
           successText:
             "Destination godkendt.\n\n" +
-            "Du og dit supportteam har gennemført dagens internationale operation og fortjener en kulinarisk ekspedition.",
+            "Du og dit team har gennemført dagens internationale operation og fortjener en kulinarisk ekspedition.",
           destination: { name: "The Vietnamese", address: "Store Kongensgade 91, 1264 København K", url: "" },
           button: "FORTSÆT"
         },
@@ -324,7 +324,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m08", code: "MISSION 08", title: "YOUR INNER CIRCLE", enabled: true,
-      schedule: { from: "17:30", to: "17:45", note: "Tid til at sige farvel til supportteamet." }, intro: "",
+      schedule: { from: "17:30", to: "17:45", note: "Tid til at sige farvel til teamet." }, intro: "",
       steps: [
         {
           id: "s1", type: "letters", enabled: true, heading: "TRE FORTROLIGE BREVE",
@@ -336,7 +336,7 @@ window.DEFAULT_CONFIG = {
           finalText:
             "De vigtigste destinationer i livet er ikke altid steder.\n\n" +
             "Nogle gange er det de mennesker, vi har med på rejsen.\n\n" +
-            "Dit supportteam har hermed gennemført sin del af operationen.\n\n" +
+            "Dit team har hermed gennemført sin del af operationen.\n\n" +
             "Tak for 30 års eventyr.",
           status: "MISSION STATUS: FAMILY OPERATION COMPLETE.",
           button: "FORTSÆT TIL NÆSTE KAPITEL"
@@ -348,7 +348,7 @@ window.DEFAULT_CONFIG = {
       id: "m09", code: "MISSION 09", title: "A NIGHT IN THE LIGHTS", enabled: true,
       schedule: { from: "17:45", to: "19:30", note: "Næste destination starter præcis kl. 18:30. Vær fremme senest kl. 18:15." },
       intro:
-        "Dit officielle supportteam er nu hjemsendt. Resten af aftenens operation kræver kun to agenter.\n\n" +
+        "Dit officielle team er nu hjemsendt. Resten af aftenens operation kræver kun to agenter.\n\n" +
         "Din næste destination bliver oplyst af hundredvis af små lys. Her venter melodier fra to verdenskendte bands.",
       steps: [
         {

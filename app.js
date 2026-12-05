@@ -247,7 +247,7 @@
       <div class="pstatus">${got}/${n} ${n === 1 ? "efterretning" : "efterretninger"} indsamlet</div>
       <button class="btn" data-act="next" ${got < n ? "disabled" : ""}>${esc(s.button || "Transmittér")}</button>
       <p class="muted center" style="font-size:14px;margin-top:10px">Ved at transmittere bekræfter du, at ${n === 1 ? "opgaven er" : "opgaverne er"} gennemført.</p>
-      ${(cfg.parentCodes || []).length ? `<details style="margin-top:14px"><summary class="eyebrow" style="cursor:pointer">Supportteamets kode</summary>
+      ${(cfg.parentCodes || []).length ? `<details style="margin-top:14px"><summary class="eyebrow" style="cursor:pointer">Teamets kode</summary>
         <form data-form="skip" autocomplete="off" novalidate><label class="muted" for="skip" style="font-size:15px;display:block;margin-top:8px">Følger I med uden at tage billeder? Indtast jeres kode for at gå videre.</label>
         <input class="field" id="skip" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Kode">
         <button class="btn ghost small" type="submit">Gå videre uden billeder</button><div id="skipfb" aria-live="polite"></div></form></details>` : ""}</div>`;
@@ -526,7 +526,7 @@
       input.select(); return;
     }
     const c = current(); st(k(c.m, c.s)).skipped = true; save();
-    input.blur(); busy = true; await overlay("SUPPORTTEAM GODKENDT", "Fotoopgaven er sprunget over"); busy = false;
+    input.blur(); busy = true; await overlay("TEAM GODKENDT", "Fotoopgaven er sprunget over"); busy = false;
     completeStep();
   }
   app.addEventListener("submit", e => { e.preventDefault(); e.target.dataset.form === "skip" ? onSkip(e.target) : onAnswer(e.target); });

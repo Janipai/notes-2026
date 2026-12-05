@@ -176,7 +176,7 @@
   function testing() {
     const t = (() => { try { return sessionStorage.getItem("op30.test") === "1"; } catch (e) { return false; } })();
     return `<section class="card" id="test"><h2>Test</h2>
-      <p class="help">Testkørsel bruger kladden og en separat lagerplads. Den rigtige gennemførelse påvirkes ikke.</p>
+      <p class="help">Testkørsel bruger præcis samme indhold som det rigtige spil, men en separat lagerplads. Den rigtige gennemførelse påvirkes ikke. Upublicerede ændringer fra kladden ses først i testen, når de er publiceret.</p>
       <button class="btn" data-act="tstart">Start testkørsel fra begyndelsen</button>
       <label class="l" for="tjump">Hop direkte til mission</label><select class="field" id="tjump">${draft.missions.map((m, i) => `<option value="${i}">${esc(m.code)} – ${esc(m.title)}</option>`).join("")}</select>
       <button class="btn ghost small" data-act="tjump">Test fra valgt mission</button>
