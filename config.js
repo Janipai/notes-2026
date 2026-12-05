@@ -261,7 +261,7 @@ window.DEFAULT_CONFIG = {
           text:
             "Operationen er sat på pause.\n\n" +
             "Nyd julemarkedet, gløggen og selskabet. Der er ingen opgaver at løse her. Det eneste, du skal holde øje med, er nedtællingen øverst.\n\n" +
-            "Mission 07 begynder kl. 16:15. Tryk på knappen, når tiden er inde.",
+            "Mission 07 begynder kl. 16:15. Tryk på knappen, omkring kl 16.",
           button: "ÅBN MISSION 07"
         }
       ]
@@ -320,6 +320,9 @@ window.DEFAULT_CONFIG = {
           text: "Koncertkortet er en visuel afsløring. De rigtige billetter er sikret af din kontaktperson.",
           lines: ["CANDLELIGHT", "Coldplay & Imagine Dragons", "06.12.2026", "18.30–19.30", "ODD FELLOW PALÆET"],
           destination: { name: "Odd Fellow Palæet", address: "Bredgade 28, København K", url: "" },
+          practical:
+            "Inden vi tager til koncerten, skal vi hente cykler.\n\n" +
+            "Følg din kontaktperson. Cyklerne skal bruges til at nå aftenens næste destination hurtigt efter koncerten.",
           button: "KONCERT GENNEMFØRT"
         }
       ]

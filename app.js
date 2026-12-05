@@ -308,7 +308,8 @@
     else pic = `${s.animation === "candles" ? `<div class="candles" aria-hidden="true">${[50, 80, 64, 96, 58, 74, 46].map((h, i) => `<div class="candle" style="height:${h}px;animation-delay:${i * .12}s"></div>`).join("")}</div>` : ""}
       <div class="ticket"><div class="t1">${esc(L[0] || "")}</div><div class="t2">${esc(L[1] || "")}</div><div class="perf"></div>
       ${L.slice(2).map(x => `<div class="meta">${esc(x)}</div>`).join("")}<div class="perf"></div><div class="barcode"></div></div>`;
-    return `<div class="card fade">${s.heading ? `<h3>${esc(s.heading)}</h3>` : ""}${pic}${paras(s.text)}${dest(s.destination)}
+    const practical = s.practical ? `<div class="practical"><div class="eyebrow">Praktisk information</div>${paras(s.practical)}</div>` : "";
+    return `<div class="card fade">${s.heading ? `<h3>${esc(s.heading)}</h3>` : ""}${pic}${paras(s.text)}${dest(s.destination)}${practical}
       <button class="btn" data-act="next">${esc(s.button || "Fortsæt")}</button></div>`;
   }
 

@@ -17,9 +17,9 @@
     message: "Personlig besked ved korrekt svar", letter: "Kodebogstav", showLetters: "Vis kodebogstaver (rejsequiz)",
     doneText: "Tekst når alle spørgsmål er besvaret", letters: "Breve", from: "Afsender", finalText: "Afslutningstekst",
     status: "Statusstempel", card: "Korttype", lines: "Linjer på kortet – én pr. linje", animation: "Animation", enabled: "Aktiv",
-    wrongMessages: "Beskeder ved forkert svar – én pr. linje", schedule: "Tidsplan (vejledende)", countdown: "Nedtælling til middag", label: "Tekst i nedtællingen", time: "Klokkeslæt (tt:mm)", start: "Dagens start (tt:mm)", until: "Mission-id for middagen (fx m07)", from: "Fra (tt:mm)", to: "Til (tt:mm)", note: "Note om tid og transport", parentCodes: "Forældrekoder (springer fotoopgaver over) – én pr. linje", song: "Fødselsdagssang", audio: "Lydfil (valgfri, fx sang.mp3 – afspilles direkte i appen)", lyrics: "Sangtekst (valgfri)", welcome: "Velkomstskærm", finale: "Afslutningsskærm", dossier: "Agentdossier"
+    wrongMessages: "Beskeder ved forkert svar – én pr. linje", schedule: "Tidsplan (vejledende)", practical: "Praktisk information (valgfri)", countdown: "Nedtælling til middag", label: "Tekst i nedtællingen", time: "Klokkeslæt (tt:mm)", start: "Dagens start (tt:mm)", until: "Mission-id for middagen (fx m07)", from: "Fra (tt:mm)", to: "Til (tt:mm)", note: "Note om tid og transport", parentCodes: "Forældrekoder (springer fotoopgaver over) – én pr. linje", song: "Fødselsdagssang", audio: "Lydfil (valgfri, fx sang.mp3 – afspilles direkte i appen)", lyrics: "Sangtekst (valgfri)", welcome: "Velkomstskærm", finale: "Afslutningsskærm", dossier: "Agentdossier"
   };
-  const LONG = new Set(["text", "intro", "successText", "doneText", "finalText", "question", "message", "lyrics"]);
+  const LONG = new Set(["text", "intro", "successText", "doneText", "finalText", "question", "message", "lyrics", "practical"]);
   const LISTS = new Set(["answers", "hints", "lines", "wrongMessages", "parentCodes"]);
   const SKIP = new Set(["id", "type", "version", "steps"]);
   const ITEM = {
