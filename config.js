@@ -214,7 +214,7 @@ window.DEFAULT_CONFIG = {
           ],
           successText:
             "Du har demonstreret fremragende analytiske evner.\n\n" +
-            "Efterretningstjenesten har godkendt en velfortjent kaffe og kage pause.\n\nFind et hyggeligt sted i nærheden, og bestil noget lækkert.",
+            "Efterretningstjenesten har godkendt en velfortjent kaffe og kage pause.\n\nFind et hyggeligt sted i nærheden, og bestil noget lækkert.\n\n"+        "Spis ikke for meget, da der er mad kl 16:15.\n\n",
           destination: null,
           button: "FORTSÆT"
         }
@@ -227,7 +227,6 @@ window.DEFAULT_CONFIG = {
       intro:
         "Selv internationale agenter har brug for kaffe, te og kage.\n\n" +
         "Dagens operation sættes kortvarigt på pause. Bestil noget lækkert, og nyd selskabet.\n\n" +
-        "Spis ikke for meget, da der er mad kl 16:15.\n\n" +
         "Når du er klar, skal du bede dit team om at løse en hemmelig opgave for dig.",
       steps: [
         {
