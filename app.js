@@ -97,9 +97,9 @@
     }
     return `<div class="cd" id="cd" role="timer" aria-label="${esc(info.cd.label || "Næste mission")} kl. ${esc(info.cd.time)}, om ${leftTxt}">
       <div class="cd-top"><span class="eyebrow">${esc(info.cd.label || "Næste mission")} kl. ${esc(info.cd.time)}</span><span class="cd-left">${left > 0 ? "om " : ""}${leftTxt}</span></div>
-      <div class="cd-bars"><span>TID</span><div class="cd-track"><i style="width:${(tf * 100).toFixed(1)}%"></i></div>
-      <span>OPGAVER</span><div class="cd-track t"><i style="width:${(pf * 100).toFixed(1)}%"></i></div></div>
-      <div class="cd-status ${cls}">${status} <span class="mono">${info.done}/${info.total}</span></div></div>`;
+      <div class="cd-bars"><span>TID</span><div class="cd-track"><i style="width:${(tf * 100).toFixed(1)}%"></i></div><span class="cd-num"></span>
+      <span>OPGAVER</span><div class="cd-track t"><i style="width:${(pf * 100).toFixed(1)}%"></i></div><span class="cd-num">${info.done}/${info.total}</span></div>
+      ${status ? `<div class="cd-status ${cls}">${status}</div>` : ""}</div>`;
   }
   setInterval(() => {
     const el = document.getElementById("cd");
