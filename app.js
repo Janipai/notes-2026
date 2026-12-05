@@ -60,9 +60,51 @@
     const label = c.done ? "Alle missioner gennemført" : `Mission ${c.mi + 1} af ${c.ms.length}`;
     const test = O.TEST ? `<div class="testbanner">TESTTILSTAND · påvirker ikke den rigtige mission · <a href="admin.html" style="color:inherit">admin</a></div>` : "";
     const btn = P.started && P.dossierSeen ? `<button class="iconbtn" data-act="${view === "log" ? "main" : "log"}">${view === "log" ? "MISSION" : "PAS"}</button>` : "";
+    const cd = P.started && P.dossierSeen && view === "main" && reviewIdx == null ? cdHtml(c) : "";
     return `${test}<header class="topbar"><div class="topbar-in"><span class="brand">OPERATION 30</span>
-      <div class="progress" role="img" aria-label="${P.started ? label : ""}">${dots}</div>${btn}</div></header>`;
+      <div class="progress" role="img" aria-label="${P.started ? label : ""}">${dots}</div>${btn}</div>${cd}</header>`;
   }
+
+  // ---------- Nedtælling til middag ----------
+  const atToday = hm => { const x = String(hm || "").split(/[:.]/), d = new Date(); d.setHours(+x[0] || 0, +x[1] || 0, 0, 0); return d; };
+  function cdInfo(c) {
+    const cd = cfg.countdown;
+    if (!cd || cd.enabled === false || !cd.time || c.done) return null;
+    const ui = c.ms.findIndex(m => m.id === cd.until);
+    if (ui < 0 || c.mi > ui || (c.mi === ui && c.si > 0)) return null;
+    let total = 0, done = 0;
+    c.ms.slice(0, ui + 1).forEach((m, i) => {
+      let steps = O.enabledSteps(m);
+      if (i === ui) steps = steps.slice(0, 1);
+      steps.forEach(s => { total++; if (P.steps[k(m, s)]) done++; });
+    });
+    return { cd, total, done };
+  }
+  function cdHtml(c) {
+    const info = cdInfo(c);
+    if (!info) return "";
+    const now = new Date(), end = atToday(info.cd.time), start = atToday(info.cd.start || "10:00");
+    const left = Math.ceil((end - now) / 60000);
+    const tf = Math.min(1, Math.max(0, (now - start) / (end - start || 1)));
+    const pf = info.total ? info.done / info.total : 0;
+    let leftTxt, status, cls = "";
+    if (left <= 0) { leftTxt = "NU"; status = "Det er tid til middag. Gå videre, når I er klar."; cls = "late"; }
+    else {
+      leftTxt = left >= 60 ? `${Math.floor(left / 60)} t ${left % 60} min` : `${left} min`;
+      if (pf >= tf - 0.08) status = "I er godt med. Tag den med ro.";
+      else if (pf >= tf - 0.2) { status = "Lidt efter planen. Sæt gerne tempoet lidt op."; cls = "warn"; }
+      else { status = "Efter planen. Overvej at gå hurtigere videre fra næste opgave."; cls = "late"; }
+    }
+    return `<div class="cd" id="cd" role="timer" aria-label="${esc(info.cd.label || "Middag")} kl. ${esc(info.cd.time)}, om ${leftTxt}">
+      <div class="cd-top"><span class="eyebrow">${esc(info.cd.label || "Middag")} kl. ${esc(info.cd.time)}</span><span class="cd-left">${left > 0 ? "om " : ""}${leftTxt}</span></div>
+      <div class="cd-bars"><span>TID</span><div class="cd-track"><i style="width:${(tf * 100).toFixed(1)}%"></i></div>
+      <span>OPGAVER</span><div class="cd-track t"><i style="width:${(pf * 100).toFixed(1)}%"></i></div></div>
+      <div class="cd-status ${cls}">${status} <span class="mono">${info.done}/${info.total}</span></div></div>`;
+  }
+  setInterval(() => {
+    const el = document.getElementById("cd");
+    if (el && P && cfg) el.outerHTML = cdHtml(current()) || "<span hidden></span>";
+  }, 20000);
 
   function dest(d) {
     if (!d || !d.name) return "";
@@ -136,7 +178,8 @@
   // Vejledende tidsplan (ingen nedtælling)
   function schedule(m) {
     const t = m.schedule;
-    if (!t || !t.from || !t.to) return "";
+    if (!t) return "";
+    if (!t.from || !t.to) return t.note ? `<div class="sched"><div class="muted" style="font-size:15px">${esc(t.note)}</div></div>` : "";
     const mins = s => { const x = String(s).split(/[:.]/); return (+x[0]) * 60 + (+x[1] || 0); };
     const d = mins(t.to) - mins(t.from);
     const dur = d > 0 ? ` · ca. ${d >= 60 && d % 60 === 0 ? d / 60 + " t" : d > 60 ? Math.floor(d / 60) + " t " + (d % 60) + " min" : d + " min"}` : "";

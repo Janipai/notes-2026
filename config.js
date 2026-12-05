@@ -39,6 +39,9 @@ window.DEFAULT_CONFIG = {
     lyrics: ""
   },
 
+  // Nedtælling til middagen. Vises i alle missioner før "until"-missionen (og under dens første gåde).
+  countdown: { enabled: true, label: "Middag", time: "16:15", start: "10:00", until: "m07" },
+
   // Forældrekode: springer fotoopgaver over, så supportteamet kan følge med uden at tage billeder.
   parentCodes: ["Christine og Ole", "Ole og Christine", "Christine & Ole", "Ole & Christine", "Christine Ole"],
 
@@ -54,7 +57,7 @@ window.DEFAULT_CONFIG = {
   missions: [
     {
       id: "m01", code: "MISSION 01", title: "INTERNATIONAL INTELLIGENCE", enabled: true,
-      schedule: { from: "10:00", to: "11:00", note: "Brunch og første gåde. Gåturen til destinationen er regnet med." }, intro: "",
+      schedule: { from: "", to: "", note: "Løs gåden under brunchen. Hold øje med nedtællingen øverst." }, intro: "",
       steps: [
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
@@ -88,7 +91,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m02", code: "MISSION 02", title: "THE CLASSIFIED ARCHIVE", enabled: true,
-      schedule: { from: "11:00", to: "12:00", note: "Find et roligt hjørne på museet til billederne." }, intro: "",
+      schedule: { from: "", to: "", note: "Find et roligt hjørne på museet til billederne." }, intro: "",
       steps: [
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
@@ -116,26 +119,26 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m03", code: "MISSION 03", title: "THIRTY YEARS OF HISTORY", enabled: true,
-      schedule: { from: "12:00", to: "12:45", note: "Kongens Have ligger ca. 5 minutters gang fra museet." },
+      schedule: { from: "", to: "", note: "Kongens Have ligger ca. 5 minutters gang fra museet." },
       intro:
         "30 år kan være begyndelsen på noget stort.\n\n" +
         "Historien er fyldt med mennesker, som har skabt, opdaget og oplevet bemærkelsesværdige ting omkring denne alder.\n\n" +
-        "Din opgave er at indsamle tre fotografiske efterretninger. Hver efterretning skal have en forbindelse til tallet 30, livets udvikling eller dagens fødselsdag.",
+        "Kongens Have gemmer på statuer med århundreders historie. Din opgave er at finde tre af dem og indsamle tre fotografiske efterretninger.",
       steps: [
         {
           id: "s1", type: "photos", enabled: true, heading: "FOTOGRAFISKE EFTERRETNINGER",
           tasks: [
             {
               title: "Eventyreren",
-              text: "I 1835, året hvor H.C. Andersen fyldte 30 år, udgav han sit første hæfte med eventyr.\n\nFind manden, der gjorde danske eventyr verdensberømte. Tag et billede af hans statue i Kongens Have."
+              text: "Find H.C. Andersen. Han sidder i bronze med en bog i hånden og fortæller for sit publikum. Tag et billede af dig selv sammen med statuen.\n\nFUN FACT: I 1835, året hvor han fyldte 30, udgav H.C. Andersen sit første hæfte med eventyr. Det indeholdt blandt andet Fyrtøjet og Prinsessen på ærten. Samme år kom hans gennembrudsroman Improvisatoren. 30 kan altså sagtens være året, hvor det hele begynder."
             },
             {
-              title: "Kongens vagt",
-              text: "Rosenborg Slot bevogtes af Den Kongelige Livgarde. En agent skal kunne holde masken under pres.\n\nStil dig ved et af skilderhusene, og indtag den perfekte vagtpositur: rank ryg, blikket frem og absolut intet smil. Lad dit supportteam tage billedet."
+              title: "Ekko",
+              text: "Find statuen Ekko af billedhuggeren Aksel Hansen. Den har stået i Kongens Have siden 1888. Tag et billede af statuen.\n\nFUN FACT: I græsk mytologi var Ekko en nymfe, som gudinden Hera straffede. Hun kunne kun gentage de sidste ord, andre sagde. Hun forelskede sig i den smukke Narcissus, men han var kun forelsket i sit eget spejlbillede. Til sidst svandt hun ind, indtil kun hendes stemme var tilbage.\n\nBONUS: Sig noget pænt om dit supportteam, og lad dem være dit ekko."
             },
             {
-              title: "30 skridt ind i næste kapitel",
-              text: "Stil dig ved H.C. Andersens statue sammen med dit supportteam. Vælg en retning, og gå præcis 30 skridt. Ét for hvert år.\n\nDer, hvor du ender, begynder dit næste kapitel. Tag et billede af det, I ser foran jer."
+              title: "Løven og hesten",
+              text: "Find statuen, hvor en løve kaster sig over en hest. Den står i den sydlige del af haven mellem to gamle søjler fra kongens ringridning. Genskab scenen med dit supportteam, og tag et billede. I bestemmer selv, hvem der er løven.\n\nFUN FACT: Christian IV bestilte statuen hos Peter Husum i 1617, og den stod færdig i 1625. Den er over 400 år gammel og en næsten nøjagtig kopi af en antik marmorskulptur på Capitol i Rom. Løven har et påfaldende menneskeligt ansigt. Kig efter det."
             }
           ],
           button: "TRANSMITTÉR EFTERRETNINGER"
@@ -164,7 +167,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m04", code: "MISSION 04", title: "A HIGHER PERSPECTIVE", enabled: true,
-      schedule: { from: "12:45", to: "13:45", note: "Inkl. gåturen og vejen op ad snegangen." },
+      schedule: { from: "", to: "", note: "Inkl. gåturen og vejen op ad snegangen." },
       intro:
         "En dygtig agent skal kunne bevare overblikket og se verden fra forskellige perspektiver.\n\n" +
         "Din næste opgave kræver, at du bevæger dig op i højden. Nyd udsigten over København.",
@@ -205,40 +208,26 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m05", code: "MISSION 05", title: "INTERNATIONAL REFUEL", enabled: true,
-      schedule: { from: "13:45", to: "14:45", note: "Find en hyggelig café i nærheden af Rundetårn." },
+      schedule: { from: "", to: "", note: "Find en hyggelig café i nærheden af Rundetårn." },
       intro:
         "Selv internationale agenter har brug for kaffe, te og kage.\n\n" +
         "Dagens operation sættes kortvarigt på pause. Bestil noget lækkert, og nyd selskabet.",
       steps: [
         {
-          id: "s1", type: "quiz", enabled: true, heading: "REJSEARKIVET",
-          text: "Mens du genvinder dine kræfter, skal du genbesøge nogle af de destinationer, du allerede har udforsket. Identificér hvert sted for at modtage et kodebogstav.",
-          showLetters: true,
-          questions: [
-            { image: "", question: "[Pladsholder] Hvor i verden er dette billede taget?", answers: ["[Pladsholder]"], hints: ["[Pladsholder hint]"], message: "[Pladsholder personlig besked]", letter: "J" },
-            { image: "", question: "[Pladsholder] Hvor i verden er dette billede taget?", answers: ["[Pladsholder]"], hints: ["[Pladsholder hint]"], message: "[Pladsholder personlig besked]", letter: "U" },
-            { image: "", question: "[Pladsholder] Hvor i verden er dette billede taget?", answers: ["[Pladsholder]"], hints: ["[Pladsholder hint]"], message: "[Pladsholder personlig besked]", letter: "L" },
-            { image: "", question: "[Pladsholder] Hvor i verden er dette billede taget?", answers: ["[Pladsholder]"], hints: ["[Pladsholder hint]"], message: "[Pladsholder personlig besked]", letter: "E" },
-            { image: "", question: "[Pladsholder] Hvor i verden er dette billede taget?", answers: ["[Pladsholder]"], hints: ["[Pladsholder hint]"], message: "[Pladsholder personlig besked]", letter: "N" }
-          ],
-          doneText: "Alle destinationer er identificeret. Dit kodeord er afsløret.",
-          button: "FORTSÆT"
-        },
-        {
-          id: "s2", type: "riddle", enabled: true, heading: "KODEORD: JULEN",
+          id: "s3", type: "riddle", enabled: true, heading: "KRYDSOGTVÆRS",
           text:
-            "Du har rejst gennem verden, men næste destination findes her i København.\n\n" +
-            "Find pladsen, hvor en rytterstatue holder vagt, og hvor vinteren forvandler omgivelserne til et julemarked.\n\n" +
-            "Hvilken plads skal du besøge?",
+            "Mens du genvinder dine kræfter, har dit supportteam en hemmelig opgave til dig.\n\n" +
+            "Bed dem om krydsogtværsen. Løs den, og saml de markerede felter til en besked.\n\n" +
+            "Indtast beskeden i terminalen.",
           code: "",
-          placeholder: "Indtast pladsens navn",
-          answers: ["Højbro Plads", "Højbro", "Hoejbro Plads", "Højbroplads"],
+          placeholder: "Indtast beskeden",
+          answers: ["Besøg Højbro Plads julemarked", "Besøg Højbro Plads julemarkedet", "Besøg Højbro Plads", "Højbro Plads julemarked", "Højbro Plads julemarkedet", "Julemarkedet på Højbro Plads", "Julemarked Højbro Plads", "Højbro Plads", "Højbroplads", "Højbro"],
           hints: [
-            "Rytterstatuen forestiller biskop Absalon.",
-            "Pladsen ligger ved Strøget, tæt på Christiansborg.",
-            "Navnet begynder med Høj."
+            "Spørg dit supportteam, hvis et ord driller.",
+            "Beskeden fortæller dig, hvor du skal hen.",
+            "Det er et sted, der kun findes om vinteren."
           ],
-          successText: "Destination godkendt.\n\nJulemarkedet venter.",
+          successText: "Beskeden er dekodet.\n\nNæste destination ligger her i byen, og den dufter af gløgg og brændte mandler.",
           destination: { name: "Julemarkedet på Højbro Plads", address: "Højbro Plads, København K", url: "" },
           button: "FORTSÆT"
         }
@@ -247,7 +236,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m06", code: "MISSION 06", title: "CULTURAL INTELLIGENCE", enabled: true,
-      schedule: { from: "14:45", to: "16:00", note: "Julemarkedet ligger ca. 10–15 minutters gang fra Rundetårn." },
+      schedule: { from: "", to: "", note: "Julemarkedet ligger ca. 10–15 minutters gang fra Rundetårn." },
       intro:
         "En international agent skal forstå, at traditioner varierer fra land til land.\n\n" +
         "Udforsk julemarkedet, og demonstrér dit kendskab til verdens kulturer.",
