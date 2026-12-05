@@ -183,18 +183,18 @@ window.DEFAULT_CONFIG = {
             "Koden er beskyttet af et tal, du fra i dag kender særdeles godt.\n\n" +
             "A = 1, B = 2, C = 3 og så videre til Z = 26. Men denne gang er der lagt 30 til hvert bogstavs talværdi.\n\n" +
             "Afkod beskeden ved at trække 30 fra hvert tal:",
-          code: "38 – 45 – 42 – 43 – 49\n32 – 31 – 37 – 35 – 48",
+          code: "41 – 45 – 44 – 37\n38 – 31 – 44 – 49",
           placeholder: "Indtast den afkodede besked",
-          answers: ["Holms Bager", "Holm's Bager", "Holms Bageri", "Holm", "Holms"],
+          answers: ["Kong Hans", "Kong Hans Bakery", "Kong Hans Bageri", "Kong Hans Bager", "Konghans", "Kong Hans Bakeri"],
           hints: [
             "Din alder er nøglen.",
             "Træk 30 fra hvert tal.",
-            "Det første tal bliver til 8, altså H."
+            "Det første tal bliver til 11, altså K."
           ],
           successText:
             "Du har demonstreret fremragende analytiske evner.\n\n" +
             "Efterretningstjenesten har godkendt en velfortjent forsyningspause.",
-          destination: { name: "Holms Bager", address: "Afdelingen ved ILLUM / Købmagergade, København K", url: "https://maps.apple.com/?q=Holms%20Bager%20ILLUM%20K%C3%B8benhavn" },
+          destination: { name: "Kong Hans Bakery", address: "Øster Farimagsgade 18, 2100 København Ø", url: "" },
           button: "FORTSÆT"
         }
       ]
