@@ -130,7 +130,18 @@
     const intro = c.m.intro ? (c.si === 0 ? paras(c.m.intro) : `<details><summary class="eyebrow" style="cursor:pointer">Missionsbrief</summary><div style="margin-top:10px">${paras(c.m.intro)}</div></details>`) : "";
     return `<div class="card pass brass fade"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <span class="eyebrow">${esc(c.m.code)}</span><span class="stamp gold">${stamp || "ACTIVE"}</span></div>
-      <h2 class="mtitle">${esc(c.m.title)}</h2>${intro}</div>`;
+      <h2 class="mtitle">${esc(c.m.title)}</h2>${schedule(c.m)}${intro}</div>`;
+  }
+
+  // Vejledende tidsplan (ingen nedtælling)
+  function schedule(m) {
+    const t = m.schedule;
+    if (!t || !t.from || !t.to) return "";
+    const mins = s => { const x = String(s).split(/[:.]/); return (+x[0]) * 60 + (+x[1] || 0); };
+    const d = mins(t.to) - mins(t.from);
+    const dur = d > 0 ? ` · ca. ${d >= 60 && d % 60 === 0 ? d / 60 + " t" : d > 60 ? Math.floor(d / 60) + " t " + (d % 60) + " min" : d + " min"}` : "";
+    return `<div class="sched"><span class="eyebrow">Tidsplan</span> <span class="mono">${esc(t.from)}–${esc(t.to)}${dur}</span>
+      ${t.note ? `<div class="muted" style="font-size:15px;margin-top:4px">${esc(t.note)}</div>` : ""}</div>`;
   }
 
   // ---------- Gå tilbage (kun visning – ændrer ikke progressionen) ----------

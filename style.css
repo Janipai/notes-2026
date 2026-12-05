@@ -232,3 +232,7 @@ h3 { font-family: var(--mono); font-size: 14px; letter-spacing: .16em; color: va
 @keyframes unlock { to { transform: translateY(-14px) rotate(-18deg); } }
 @keyframes flicker { from { transform: scale(1) rotate(-2deg); opacity: .9; } to { transform: scale(1.08, .94) rotate(2deg); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+/* Tidsplan */
+.sched { border-top: 1px dashed var(--line); padding-top: 10px; margin: 2px 0 14px; }
+.sched .mono { color: var(--gold); font-size: 15px; letter-spacing: .06em; }

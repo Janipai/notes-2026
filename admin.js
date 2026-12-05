@@ -17,7 +17,7 @@
     message: "Personlig besked ved korrekt svar", letter: "Kodebogstav", showLetters: "Vis kodebogstaver (rejsequiz)",
     doneText: "Tekst når alle spørgsmål er besvaret", letters: "Breve", from: "Afsender", finalText: "Afslutningstekst",
     status: "Statusstempel", card: "Korttype", lines: "Linjer på kortet – én pr. linje", animation: "Animation", enabled: "Aktiv",
-    wrongMessages: "Beskeder ved forkert svar – én pr. linje", parentCodes: "Forældrekoder (springer fotoopgaver over) – én pr. linje", song: "Fødselsdagssang", audio: "Lydfil (valgfri, fx sang.mp3 – afspilles direkte i appen)", lyrics: "Sangtekst (valgfri)", welcome: "Velkomstskærm", finale: "Afslutningsskærm", dossier: "Agentdossier"
+    wrongMessages: "Beskeder ved forkert svar – én pr. linje", schedule: "Tidsplan (vejledende)", from: "Fra (tt:mm)", to: "Til (tt:mm)", note: "Note om tid og transport", parentCodes: "Forældrekoder (springer fotoopgaver over) – én pr. linje", song: "Fødselsdagssang", audio: "Lydfil (valgfri, fx sang.mp3 – afspilles direkte i appen)", lyrics: "Sangtekst (valgfri)", welcome: "Velkomstskærm", finale: "Afslutningsskærm", dossier: "Agentdossier"
   };
   const LONG = new Set(["text", "intro", "successText", "doneText", "finalText", "question", "message", "lyrics"]);
   const LISTS = new Set(["answers", "hints", "lines", "wrongMessages", "parentCodes"]);
@@ -148,7 +148,7 @@
     return `<section class="card" id="ov"><h2>Overblik over dagen</h2>
       ${ph.length ? `<div class="warnbox"><strong>Pladsholdere, der mangler indhold (${ph.length}):</strong><ul>${ph.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : `<div class="okbox">Ingen pladsholdere tilbage.</div>`}
       ${draft.missions.map((m, i) => `<div class="ov ${m.enabled === false ? "off" : ""}"><span class="n">${i + 1}</span><div>
-        <strong>${esc(m.code)} – ${esc(m.title)}</strong>${m.enabled === false ? ` <span class="badge" style="color:#e08b78">DEAKTIVERET</span>` : ""}
+        <strong>${esc(m.code)} – ${esc(m.title)}</strong>${m.schedule && m.schedule.from ? ` <span class="mono" style="color:var(--gold)">${esc(m.schedule.from)}–${esc(m.schedule.to)}</span>` : ""}${m.enabled === false ? ` <span class="badge" style="color:#e08b78">DEAKTIVERET</span>` : ""}
         ${(m.steps || []).map((s, j) => `<small>${s.enabled === false ? "⤼ SPRINGES OVER · " : ""}${j + 1}. ${TYPES[s.type]}: ${esc(summary(s))}</small>`).join("")}
         <div class="tools"><button class="mini" data-act="mup" data-i="${i}">↑</button><button class="mini" data-act="mdown" data-i="${i}">↓</button>
         <button class="mini" data-act="mtoggle" data-i="${i}">${m.enabled === false ? "Aktivér" : "Deaktivér"}</button><button class="mini" data-act="medit" data-i="${i}">Redigér</button></div></div></div>`).join("")}
@@ -167,7 +167,7 @@
       <div class="tools"><button class="mini" data-act="up" data-p="${p}.steps" data-i="${i}">↑ Op</button><button class="mini" data-act="down" data-p="${p}.steps" data-i="${i}">↓ Ned</button>
       <button class="mini warn" data-act="del" data-p="${p}.steps" data-i="${i}">Slet trin</button></div></fieldset>`).join("");
     return `<section class="card" id="mis"><h2>Missioner</h2><div class="tools">${chips}</div>
-      ${field("code", m.code, p + ".code")}${field("title", m.title, p + ".title")}${field("enabled", m.enabled !== false, p + ".enabled")}${field("intro", m.intro || "", p + ".intro")}
+      ${field("code", m.code, p + ".code")}${field("title", m.title, p + ".title")}${field("enabled", m.enabled !== false, p + ".enabled")}${field("schedule", m.schedule || (m.schedule = { from: "", to: "", note: "" }), p + ".schedule")}${field("intro", m.intro || "", p + ".intro")}
       ${steps}<div class="row" style="align-items:end;margin-top:10px"><div><label class="l" for="newstep">Nyt trin</label>
       <select class="field" id="newstep">${Object.keys(TYPES).map(t => `<option value="${t}">${TYPES[t]}</option>`).join("")}</select></div>
       <button class="mini" data-act="addstep" style="flex:none">+ Tilføj trin</button></div>
@@ -319,7 +319,7 @@
     else if (a === "mdown") swap(draft.missions, i, i + 1);
     else if (a === "mtoggle") draft.missions[i].enabled = draft.missions[i].enabled === false;
     else if (a === "medit") { sel = i; saveDraft(true); render(); document.getElementById("mis").scrollIntoView(); return; }
-    else if (a === "madd") { draft.missions.push({ id: uid(), code: "EKSTRA MISSION", title: "NY MISSION", enabled: true, intro: "", steps: [newStep("riddle")] }); sel = draft.missions.length - 1; }
+    else if (a === "madd") { draft.missions.push({ id: uid(), code: "EKSTRA MISSION", title: "NY MISSION", enabled: true, schedule: { from: "", to: "", note: "" }, intro: "", steps: [newStep("riddle")] }); sel = draft.missions.length - 1; }
     else if (a === "mdel") { if (!armed(b)) return; draft.missions.splice(sel, 1); sel = 0; }
     else if (a === "tstart") { O.lsDel("op30test.progress"); await O.clearPhotos("op30test:"); return goTest(testProgress(0)) || undefined; }
     else if (a === "tjump") { return goTest(testProgress(+document.getElementById("tjump").value)); }

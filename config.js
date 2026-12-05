@@ -53,7 +53,8 @@ window.DEFAULT_CONFIG = {
 
   missions: [
     {
-      id: "m01", code: "MISSION 01", title: "INTERNATIONAL INTELLIGENCE", enabled: true, intro: "",
+      id: "m01", code: "MISSION 01", title: "INTERNATIONAL INTELLIGENCE", enabled: true,
+      schedule: { from: "10:00", to: "11:00", note: "Brunch og første gåde. Gåturen til destinationen er regnet med." }, intro: "",
       steps: [
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
@@ -86,7 +87,8 @@ window.DEFAULT_CONFIG = {
     },
 
     {
-      id: "m02", code: "MISSION 02", title: "THE CLASSIFIED ARCHIVE", enabled: true, intro: "",
+      id: "m02", code: "MISSION 02", title: "THE CLASSIFIED ARCHIVE", enabled: true,
+      schedule: { from: "11:00", to: "12:00", note: "Find et roligt hjørne på museet til billederne." }, intro: "",
       steps: [
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
@@ -115,6 +117,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m03", code: "MISSION 03", title: "THIRTY YEARS OF HISTORY", enabled: true,
+      schedule: { from: "12:00", to: "12:45", note: "Kongens Have ligger ca. 5 minutters gang fra museet." },
       intro:
         "30 år kan være begyndelsen på noget stort.\n\n" +
         "Historien er fyldt med mennesker, som har skabt, opdaget og oplevet bemærkelsesværdige ting omkring denne alder.\n\n" +
@@ -162,6 +165,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m04", code: "MISSION 04", title: "A HIGHER PERSPECTIVE", enabled: true,
+      schedule: { from: "12:45", to: "13:45", note: "Inkl. gåturen og vejen op ad snegangen." },
       intro:
         "En dygtig agent skal kunne bevare overblikket og se verden fra forskellige perspektiver.\n\n" +
         "Din næste opgave kræver, at du bevæger dig op i højden. Nyd udsigten over København.",
@@ -202,6 +206,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m05", code: "MISSION 05", title: "INTERNATIONAL REFUEL", enabled: true,
+      schedule: { from: "13:45", to: "14:45", note: "Inkl. gåturen til næste stop (ca. 20 min)." },
       intro:
         "Selv internationale agenter har brug for kaffe, te og kage.\n\n" +
         "Dagens operation sættes kortvarigt på pause. Bestil noget lækkert, og nyd selskabet.",
@@ -243,6 +248,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m06", code: "MISSION 06", title: "CULTURAL INTELLIGENCE", enabled: true,
+      schedule: { from: "14:45", to: "16:00", note: "Gåturen til julemarkedet tager ca. 30 min. Tag evt. bussen." },
       intro:
         "En international agent skal forstå, at traditioner varierer fra land til land.\n\n" +
         "Udforsk julemarkedet, og demonstrér dit kendskab til verdens kulturer.",
@@ -278,7 +284,8 @@ window.DEFAULT_CONFIG = {
     },
 
     {
-      id: "m07", code: "MISSION 07", title: "THE ASIAN CONNECTION", enabled: true, intro: "",
+      id: "m07", code: "MISSION 07", title: "THE ASIAN CONNECTION", enabled: true,
+      schedule: { from: "16:00", to: "17:30", note: "Bordet er bestilt kl. 16:15. Restauranten ligger ca. 10 minutters gang fra julemarkedet." }, intro: "",
       steps: [
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
@@ -310,7 +317,8 @@ window.DEFAULT_CONFIG = {
     },
 
     {
-      id: "m08", code: "MISSION 08", title: "YOUR INNER CIRCLE", enabled: true, intro: "",
+      id: "m08", code: "MISSION 08", title: "YOUR INNER CIRCLE", enabled: true,
+      schedule: { from: "17:30", to: "17:45", note: "Tid til at sige farvel til supportteamet." }, intro: "",
       steps: [
         {
           id: "s1", type: "letters", enabled: true, heading: "TRE FORTROLIGE BREVE",
@@ -332,6 +340,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m09", code: "MISSION 09", title: "A NIGHT IN THE LIGHTS", enabled: true,
+      schedule: { from: "17:45", to: "19:30", note: "Næste destination starter præcis kl. 18:30. Vær fremme senest kl. 18:15." },
       intro:
         "Dit officielle supportteam er nu hjemsendt. Resten af aftenens operation kræver kun to agenter.\n\n" +
         "Din næste destination bliver oplyst af hundredvis af små lys. Her venter melodier fra to verdenskendte bands.",
@@ -357,6 +366,7 @@ window.DEFAULT_CONFIG = {
 
     {
       id: "m10", code: "MISSION 10", title: "THE FINAL SCENE", enabled: true,
+      schedule: { from: "19:30", to: "20:00", note: "Aftenens sidste destination starter præcis kl. 20:00. Regn med ca. 20 minutters transport." },
       intro: "Enhver god agenthistorie fortjener en sidste scene.",
       steps: [
         {
