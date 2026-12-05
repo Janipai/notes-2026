@@ -83,7 +83,10 @@
   function cdHtml(c) {
     const info = cdInfo(c);
     if (!info) return "";
-    const now = new Date(), end = atToday(info.cd.time), start = atToday(info.cd.start || "10:00");
+    const now = new Date(), end = atToday(info.cd.time);
+    let start = atToday(info.cd.start || "10:00");
+    // Starter han før dagens start, måles tiden fra aktiveringen (samme dag).
+    if (P.startedAt && new Date(P.startedAt).toDateString() === now.toDateString() && P.startedAt < start) start = new Date(P.startedAt);
     const left = Math.ceil((end - now) / 60000);
     const tf = Math.min(1, Math.max(0, (now - start) / (end - start || 1)));
     const pf = info.total ? info.done / info.total : 0;
@@ -485,7 +488,7 @@
     if (!b || b.disabled) return;
     const act = b.dataset.act, c = current();
     if (act === "secret") { taps++; clearTimeout(tapTimer); tapTimer = setTimeout(() => taps = 0, 2500); if (taps >= 7) location.href = "admin.html"; return; }
-    if (act === "activate") { P.started = true; save(); render(true); }
+    if (act === "activate") { P.started = true; P.startedAt = Date.now(); save(); render(true); }
     else if (act === "dossier-done") { P.dossierSeen = true; save(); busy = true; await overlay("MISSION UNLOCKED", c.m ? c.m.code : ""); busy = false; render(true); }
     else if (act === "main" || act === "log" || act === "dossier") { view = act; reviewIdx = null; render(true); }
     else if (act === "back") { reviewIdx = reviewIdx == null ? history().length - 1 : reviewIdx - 1; render(true); }
