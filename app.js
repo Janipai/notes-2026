@@ -102,7 +102,20 @@
         <hr class="rule"><div style="display:flex;justify-content:space-between;align-items:center"><span class="eyebrow">Status</span><span class="stamp">CLASSIFIED</span></div>
       </div>
       <div class="card fade">${paras(cfg.welcome.text)}</div>
+      ${songCard()}
       <button class="btn" data-act="activate">${esc(cfg.welcome.button)}</button>`;
+  }
+
+  function songCard() {
+    const s = cfg.song;
+    if (!s || (!s.url && !s.audio)) return "";
+    const player = s.audio
+      ? `<audio controls preload="none" src="${esc(s.audio)}" style="width:100%;margin-top:12px"></audio>`
+      : `<a class="btn" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.button || "Spil sangen")}</a>
+         <p class="muted" style="font-size:15px;margin:10px 0 0">Sangen åbner i Suno, hvor du også kan læse teksten. Vend tilbage hertil bagefter. Missionen venter.</p>`;
+    const lyrics = s.lyrics ? `<details style="margin-top:12px"><summary class="eyebrow" style="cursor:pointer">Læs teksten</summary><div style="margin-top:10px">${paras(s.lyrics)}</div></details>` : "";
+    return `<div class="card brass fade"><div class="eyebrow">Inden missionen begynder</div>
+      <h2 class="mtitle" style="margin-bottom:4px">${esc(s.title || "Fødselsdagssang")}</h2>${player}${lyrics}</div>`;
   }
 
   function dossier() {

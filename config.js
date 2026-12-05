@@ -29,6 +29,16 @@ window.DEFAULT_CONFIG = {
     ["Mission", "Klassificeret"]
   ],
 
+  // Fødselsdagssang på velkomstskærmen. Hvis "audio" udfyldes med en lydfil (fx "sang.mp3"),
+  // afspilles den direkte i appen; ellers åbner knappen linket.
+  song: {
+    title: "Livets bedste investering",
+    button: "SPIL FØDSELSDAGSSANGEN",
+    url: "https://suno.com/s/TuNZLdbbK6Po50YN",
+    audio: "",
+    lyrics: ""
+  },
+
   // Forældrekode: springer fotoopgaver over, så supportteamet kan følge med uden at tage billeder.
   parentCodes: ["Christine og Ole", "Ole og Christine", "Christine & Ole", "Ole & Christine", "Christine Ole"],
 
