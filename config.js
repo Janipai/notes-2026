@@ -283,22 +283,22 @@ window.DEFAULT_CONFIG = {
         {
           id: "s1", type: "riddle", enabled: true, heading: "",
           text:
-            "Dagens næste destination fører dig kulinarisk til Asien.\n\n" +
-            "Her vælger du selv ingredienserne til din mad. Grøntsager, nudler, kød, svampe og andre råvarer kombineres med en varm, krydret suppe.\n\n" +
-            "Konceptet har rødder i den kinesiske Sichuan-kultur.\n\n" +
+            "Dagens næste destination fører dig kulinarisk til Sydøstasien.\n\n" +
+            "Landet strækker sig som et langt S langs Det Sydkinesiske Hav. Det er kendt for dampende pho, sprøde banh mi og friske forårsruller, og kaffen drikkes gerne med sødet kondensmælk.\n\n" +
+            "Restauranten, du leder efter, har ganske enkelt opkaldt sig efter landets folk. På engelsk.\n\n" +
             "Identificér restauranten i København.",
           code: "",
           placeholder: "Indtast restaurantens navn",
-          answers: ["Sanku", "Sanku Maotsai", "Sanku Maots'ai", "Sanku Hotpot"],
+          answers: ["The Vietnamese", "Vietnamese", "The Vietnamese Restaurant", "Vietnam", "Vietnamesisk", "Den vietnamesiske", "Vietnameseren"],
           hints: [
-            "Rebus: SAND uden D + KU",
-            "Restauranten ligger i Fiolstræde.",
-            "Navnet har fem bogstaver og begynder med S."
+            "Landets hovedstad hedder Hanoi.",
+            "Restauranten ligger i Store Kongensgade.",
+            "Navnet begynder med THE og slutter med -ESE."
           ],
           successText:
             "Destination godkendt.\n\n" +
             "Du og dit supportteam har gennemført dagens internationale operation og fortjener en kulinarisk ekspedition.",
-          destination: { name: "Sanku Maots'ai", address: "Fiolstræde 18, København K", url: "" },
+          destination: { name: "The Vietnamese", address: "Store Kongensgade 91, 1264 København K", url: "" },
           button: "FORTSÆT"
         },
         {
